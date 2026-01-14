@@ -1,0 +1,240 @@
+/* ===============================
+   GLOBAL VARIABLES
+================================ */
+:root {
+    --ui-font: Georgia, serif;
+    --handwritten: 'Pacifico', cursive;
+    --pink-bg: linear-gradient(135deg, #fde2e4, #fadadd);
+    --envelope-main: #e5989b;
+    --envelope-flap: #b5838d;
+    --accent: #c9184a;
+}
+
+/* ===============================
+   BASE
+================================ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--ui-font);
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.4),
+            rgba(255, 255, 255, 0.4)
+        ),
+        url("paper-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    text-align: center;
+}
+
+section {
+    padding: 60px 20px;
+}
+
+nav {
+    background: rgba(255,255,255,0.9);
+    padding: 10px;
+}
+
+select {
+    padding: 10px;
+    font-size: 16px;
+}
+
+/* ===============================
+   HEADINGS
+================================ */
+h1, h2 {
+    font-family: var(--handwritten);
+    color: var(--accent);
+}
+
+h1 {
+    font-size: 52px;
+    margin-bottom: 10px;
+}
+
+/* ===============================
+   BIRTHDAY GIRL
+================================ */
+.photo {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ===============================
+   SCROLL HINT
+================================ */
+.scroll-hint {
+    margin-top: 20px;
+    font-size: 18px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* ===============================
+   ENVELOPE
+================================ */
+.envelope {
+    position: relative;
+    width: 380px;
+    height: 260px;
+    margin: 120px auto;
+    background: var(--envelope-main);
+    border-radius: 6px;
+    overflow: visible;
+}
+
+.envelope-mask {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: var(--envelope-flap);
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+/* ===============================
+   CARD (VERTICAL LETTER)
+================================ */
+.card-content {
+    position: relative;
+    margin: 0 auto;
+
+    width: 320px;
+    min-height: 600px;
+    padding: 32px 28px;
+
+    background:
+        linear-gradient(0deg, rgba(255,255,255,0.96), rgba(255,255,255,0.96)),
+        url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+    background-blend-mode: overlay;
+
+    border-radius: 6px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+
+    font-family: var(--handwritten);
+    font-size: 22px;
+    line-height: 1.8;
+
+    /* 🔴 SEMBUNYI DI DALAM AMPL0P */
+    transform: translateY(140px);
+    opacity: 0;
+
+    transition:
+        transform 1.2s ease,
+        opacity 0.4s ease;
+}
+
+.paper {
+	    box-shadow: inset 0 -12px 18px rgba(0,0,0,0.08);
+    transform-origin: top center;
+    transform: scaleY(0.25);
+    transition: transform 1.1s ease;
+}
+
+/* ===============================
+   OPEN STATE
+================================ */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .card-content {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+	    transition-delay: 0.3s;
+}
+
+.envelope.open .paper {
+	    box-shadow: none;
+    transform: scaleY(1);
+    transition-delay: 0.6s;
+}
+
+
+/* ===============================
+   HANDWRITING ANIMATION
+================================ */
+.handwriting {
+    width: 100%;
+    height: auto;
+    margin-bottom: 14px;
+}
+
+.handwriting path {
+    fill: none;
+    stroke: #2f2f2f;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 700;
+    stroke-dashoffset: 700;
+    animation: write 4s ease forwards;
+}
+
+.handwriting path:nth-child(2) {
+    animation-delay: 1.2s;
+}
+
+.handwriting path:nth-child(3) {
+    animation-delay: 2.4s;
+}
+
+@keyframes write {
+    to { stroke-dashoffset: 0; }
+}
+
+/* ===============================
+   INK TEXT
+================================ */
+.ink {
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards;
+    animation-delay: 4.5s;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* ===============================
+   SCROLL SPACE
+================================ */
+.spacer {
+    height: 80vh;
+}
+
+/* ===============================
+   AUDIO
+================================ */
+audio {
+    display: none;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Card</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<script defer>
+document.addEventListener("DOMContentLoaded", () => {
+    const envelope = document.getElementById("envelope");
+
+    window.addEventListener("scroll", () => {
+        const rect = envelope.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.6) {
+            envelope.classList.add("open");
+        }
+    });
+});
+</script>
+</head>
+
+<body>
+<canvas id="fireworks"></canvas>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<nav>
+<select id="menu">
+    <option value="">Menu</option>
+    <option value="index.html">Birthday Girl</option>
+    <option value="card.html">Birthday Card</option>
+    <option value="wishes.html">Wishes</option>
+</select>
+</nav>
+
+<section>
+
+<h1>Birthday Card</h1>
+<div class="scroll-hint">Scroll down ↓</div>
+
+<!-- 🔴 SPACER HARUS DI ATAS -->
+<div class="spacer"></div>
+
+<div class="envelope" id="envelope">
+
+    <div class="envelope-mask">
+        <div class="flap"></div>
+    </div>
+
+<div class="card-content">
+
+    <div class="paper">
+
+        <svg class="handwriting" viewBox="0 0 500 160">
+            <path d="M20 60 Q80 20 140 60 T260 60 T380 60" />
+            <path d="M20 110 Q100 90 180 110 T360 110" />
+        </svg>
+
+        <p class="ink">
+            Happy 25th Birthday, My Baby.<br><br>
+            I am so proud of you of your courage, your strength,
+            and the person you are. <br>
+			I will continue on supporting you in whatever you do,
+			you are such an inspiring person, the prettiest and
+			the smartest woman ever.<br>
+			You are so adorable to me, and you step onto what most
+			people wouldn't dare to, which makes me want to do the same. <br>
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- 🔴 SPACER JUGA DI BAWAH -->
+<div class="spacer"></div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
